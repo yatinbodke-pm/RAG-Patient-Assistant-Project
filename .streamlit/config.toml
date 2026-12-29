@@ -1,0 +1,36 @@
+[server]
+address = "127.0.0.1"
+showEmailPrompt = false
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#0B7285"
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F2933"
+linkColor = "#0A6173"
+borderColor = "#DDE3E8"
+font = "Figtree, sans-serif"
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/figtree-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/figtree-600.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/figtree-700.woff2"
+weight = 700

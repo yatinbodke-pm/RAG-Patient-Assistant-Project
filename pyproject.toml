@@ -1,0 +1,51 @@
+[project]
+name = "clinic-assistant"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["streamlit==1.69.0", "google-genai==3.12.0", "chromadb==1.5.9", "pdfplumber==0.11.11"]
+
+[dependency-groups]
+dev = ["deepeval==4.3.7", "pytest==9.2.0", "pytest-playwright==0.10.0", "ruff==0.17.8", "mypy==2.5.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "--strict-markers"
+markers = [
+    "live: calls Google",
+    "step_1: build step 1",
+    "step_2: build step 2",
+    "step_3: build step 3",
+    "step_4: build step 4",
+    "step_5: build step 5",
+    "step_6: build step 6",
+    "step_7: build step 7",
+    "step_8: build step 8",
+    "step_9: build step 9",
+    "step_10: build step 10",
+    "step_11: build step 11",
+    "step_12: build step 12",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixed messages are kept word for word on one line.
+"src/assistant/messages.py" = ["E501"]
+"tests/unit/test_messages.py" = ["E501"]
+
+[tool.mypy]
+files = ["src", "app", "scripts"]
+ignore_missing_imports = true

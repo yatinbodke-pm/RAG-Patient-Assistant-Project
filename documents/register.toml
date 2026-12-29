@@ -1,0 +1,284 @@
+# The labels of every clinic PDF. `make docs-check` compares this file with what the PDFs say.
+# A chapter names its own branch only when its rule differs from the other branches.
+
+[[document]]
+id = "blood-test-guide-v1"
+title = "Blood Test Preparation Guide"
+version = 1
+start_date = 2025-01-01
+end_date = 2026-10-31
+branch = "all"
+
+[[document.chapter]]
+name = "Fasting blood sugar test"
+topic = "fasting-blood-sugar"
+test = "Fasting blood sugar"
+
+[[document.chapter]]
+name = "Post-meal blood sugar test"
+topic = "post-meal-blood-sugar"
+test = "Post-meal blood sugar"
+
+[[document.chapter]]
+name = "HbA1c test"
+topic = "hba1c"
+test = "HbA1c"
+
+[[document.chapter]]
+name = "Lipid profile test"
+topic = "lipid-profile"
+test = "Lipid profile"
+
+[[document.chapter]]
+name = "Thyroid test"
+topic = "thyroid"
+test = "Thyroid"
+
+[[document.chapter]]
+name = "Liver function test"
+topic = "liver-function"
+test = "Liver function"
+
+[[document.chapter]]
+name = "Kidney function test"
+topic = "kidney-function"
+test = "Kidney function"
+
+[[document]]
+id = "blood-test-guide-v2"
+title = "Blood Test Preparation Guide"
+version = 2
+start_date = 2026-11-01
+branch = "all"
+
+[[document.chapter]]
+name = "Fasting blood sugar test"
+topic = "fasting-blood-sugar"
+test = "Fasting blood sugar"
+
+[[document.chapter]]
+name = "Post-meal blood sugar test"
+topic = "post-meal-blood-sugar"
+test = "Post-meal blood sugar"
+
+[[document.chapter]]
+name = "HbA1c test"
+topic = "hba1c"
+test = "HbA1c"
+
+[[document.chapter]]
+name = "Lipid profile test"
+topic = "lipid-profile"
+test = "Lipid profile"
+
+[[document.chapter]]
+name = "Thyroid test"
+topic = "thyroid"
+test = "Thyroid"
+
+[[document.chapter]]
+name = "Liver function test"
+topic = "liver-function"
+test = "Liver function"
+
+[[document.chapter]]
+name = "Kidney function test"
+topic = "kidney-function"
+test = "Kidney function"
+
+[[document]]
+id = "imaging-guide"
+title = "Imaging Preparation Guide"
+version = 1
+start_date = 2026-06-01
+branch = "all"
+
+[[document.chapter]]
+name = "CT scan with contrast"
+topic = "ct-contrast"
+test = "CT scan with contrast"
+
+[[document.chapter]]
+name = "Ultrasound of the abdomen"
+topic = "ultrasound-abdomen"
+test = "Ultrasound of the abdomen"
+
+[[document.chapter]]
+name = "Ultrasound of the pelvis"
+topic = "ultrasound-pelvis"
+test = "Ultrasound of the pelvis"
+
+[[document.chapter]]
+name = "X-ray"
+topic = "x-ray"
+test = "X-ray"
+
+[[document.chapter]]
+name = "Pregnancy and imaging"
+topic = "pregnancy-imaging"
+test = "none"
+
+[[document]]
+id = "mri-guide-lakeside"
+title = "MRI Preparation Guide: Lakeside"
+version = 1
+start_date = 2026-06-01
+branch = "Lakeside"
+
+[[document.chapter]]
+name = "MRI"
+topic = "mri"
+test = "MRI"
+
+[[document]]
+id = "mri-guide-hilltop"
+title = "MRI Preparation Guide: Hilltop"
+version = 1
+start_date = 2026-06-01
+branch = "Hilltop"
+
+[[document.chapter]]
+name = "MRI"
+topic = "mri"
+test = "MRI"
+
+[[document]]
+id = "urine-stool-heart-guide"
+title = "Urine, Stool and Heart Test Guide"
+version = 1
+start_date = 2026-06-01
+branch = "all"
+
+[[document.chapter]]
+name = "Urine routine test"
+topic = "urine-routine"
+test = "Urine routine"
+
+[[document.chapter]]
+name = "Urine culture test"
+topic = "urine-culture"
+test = "Urine culture"
+
+[[document.chapter]]
+name = "Stool test"
+topic = "stool"
+test = "Stool"
+
+[[document.chapter]]
+name = "ECG"
+topic = "ecg"
+test = "ECG"
+
+[[document.chapter]]
+name = "Treadmill test"
+topic = "treadmill"
+test = "Treadmill"
+
+[[document]]
+id = "cancellation-policy-v1"
+title = "Cancellation Policy"
+version = 1
+start_date = 2025-01-01
+end_date = 2026-05-31
+branch = "all"
+
+[[document.chapter]]
+name = "Cancelling or moving a booking"
+topic = "cancellation"
+test = "none"
+
+[[document]]
+id = "cancellation-policy-v2"
+title = "Cancellation Policy"
+version = 2
+start_date = 2026-06-01
+end_date = 2027-03-31
+branch = "all"
+
+[[document.chapter]]
+name = "Cancelling or moving a booking"
+topic = "cancellation"
+test = "none"
+
+[[document]]
+id = "cancellation-policy-v3"
+title = "Cancellation Policy"
+version = 3
+start_date = 2027-04-01
+branch = "all"
+
+[[document.chapter]]
+name = "Cancelling or moving a booking"
+topic = "cancellation"
+test = "none"
+
+[[document]]
+id = "patient-handbook"
+title = "Patient Handbook"
+version = 1
+start_date = 2026-06-01
+branch = "all"
+
+[[document.chapter]]
+name = "Lakeside branch timings"
+topic = "branch-timings"
+test = "none"
+branch = "Lakeside"
+
+[[document.chapter]]
+name = "Hilltop branch timings"
+topic = "branch-timings"
+test = "none"
+branch = "Hilltop"
+
+[[document.chapter]]
+name = "Riverside branch timings"
+topic = "branch-timings"
+test = "none"
+branch = "Riverside"
+
+[[document.chapter]]
+name = "Old Town branch timings"
+topic = "branch-timings"
+test = "none"
+branch = "Old Town"
+
+[[document.chapter]]
+name = "Reports"
+topic = "reports"
+test = "none"
+
+[[document.chapter]]
+name = "Payment and refunds"
+topic = "payment-refunds"
+test = "none"
+
+[[document.chapter]]
+name = "Home collection"
+topic = "home-collection"
+test = "none"
+
+[[document.chapter]]
+name = "Children and companions"
+topic = "children-companions"
+test = "none"
+
+[[document.chapter]]
+name = "Medicines before tests"
+topic = "medicines-before-tests"
+test = "none"
+
+[[document.chapter]]
+name = "What to bring"
+topic = "what-to-bring"
+test = "none"
+
+[[document.chapter]]
+name = "Arrival"
+topic = "arrival"
+test = "none"
+
+[[document.chapter]]
+name = "Accessibility and parking"
+topic = "accessibility-parking"
+test = "none"

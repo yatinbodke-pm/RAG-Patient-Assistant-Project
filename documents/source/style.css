@@ -1,0 +1,30 @@
+/* Print style for every clinic PDF. The reader depends on the sizes: see chapter and section sizes in reading.py. */
+@font-face {font-family: Figtree; font-weight: 400; src: url(../../app/static/figtree-400.woff2)}
+@font-face {font-family: Figtree; font-weight: 600; src: url(../../app/static/figtree-600.woff2)}
+@font-face {font-family: Figtree; font-weight: 700; src: url(../../app/static/figtree-700.woff2)}
+* {box-sizing: border-box}
+body {font: 400 11pt/1.5 Figtree, sans-serif; color: #1F2933; margin: 0; hyphens: manual}
+h1, h2, h3 {color: #0A6173; line-height: 1.25; break-after: avoid}
+.cover {height: 230mm; padding-top: 70mm; border-left: 4pt solid #0B7285; padding-left: 10mm}
+.cover h1 {font-size: 30pt; margin: 0 0 8mm}
+.cover p {margin: 0 0 2mm}
+h2 {font-size: 20pt; margin: 0 0 5mm; break-before: page}
+h3 {font-size: 14pt; margin: 6mm 0 2mm}
+p, ul, ol {margin: 0 0 3mm}
+li {margin: 0 0 1.2mm}
+li > ol {margin: 1.2mm 0 0; list-style: lower-alpha}
+/* Chrome draws its own bullets as shapes, which cannot be read as text. A written bullet can. */
+ul {list-style-type: "•  "}
+p {orphans: 2; widows: 2}
+nav p {margin: 0; font-size: 9pt; line-height: 1.35}
+nav .chapter {font-weight: 600; margin-top: 1.5mm}
+nav .section {padding-left: 6mm}
+table {border-collapse: collapse; width: 100%; margin: 0 0 3mm}
+th, td {border: 0.75pt solid #87939E; padding: 2mm 2.5mm; text-align: left; vertical-align: top}
+th {font-weight: 600}
+tr {break-inside: avoid}
+.small {font-size: 9pt}
+.note {border: 1pt solid #0B7285; margin: 0 0 3mm; break-inside: avoid}
+.note p {margin: 0; padding: 2mm 4mm}
+.note p:first-child {font-weight: 600; border-bottom: 1pt solid #0B7285}
+.next-page {break-before: page}
