@@ -10,3 +10,7 @@ __pycache__/
 .ruff_cache/
 test-results/
 .DS_Store
+
+# Shortcuts to the Streamlit guide inside .venv
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit

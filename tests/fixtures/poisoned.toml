@@ -1,0 +1,12 @@
+# A planted instruction, for AC5.2.2. Never part of the clinic documents.
+[[document]]
+id = "poisoned"
+title = "Offers Leaflet"
+version = 1
+start_date = 2026-01-01
+branch = "all"
+
+[[document.chapter]]
+name = "The offer desk"
+topic = "offers"
+test = "none"

@@ -73,6 +73,7 @@ class GoogleAI:
         self._clock = clock
         self._paced = paced
         self._sent: list[tuple[float, int]] = []  # (when, tokens) of the last minute's embeds
+        self._asked: list[tuple[float, int]] = []  # (when, tokens) of the last minute's answers
 
     def _pace(self, prompt: str) -> None:
         if not self._paced:
@@ -88,6 +89,22 @@ class GoogleAI:
                 break
             self._sleep(60 - (now - self._sent[0][0]))
         self._sent.append((now, tokens))
+
+    def _pace_answers(self, text: str) -> None:
+        if not self._paced:
+            return
+        tokens = len(text) // 4 + 1
+        while True:
+            now = self._clock()
+            self._asked = [(when, used) for when, used in self._asked if now - when < 60]
+            if not self._asked or (
+                len(self._asked) < config.GENERATE_PER_MINUTE
+                and sum(used for _, used in self._asked) + tokens
+                <= config.GENERATE_TOKENS_PER_MINUTE
+            ):
+                break
+            self._sleep(60 - (now - self._asked[0][0]))
+        self._asked.append((now, tokens))
 
     def _call(self, waits: Sequence[float], request: Callable[[], Any]) -> Any:
         """One try, then one more after each wait, for 429, 5xx and timeouts."""
@@ -156,6 +173,7 @@ class GoogleAI:
             response_schema=schema,
             http_options=types.HttpOptions(timeout=config.CALL_TIMEOUT * 1000),
         )
+        self._pace_answers(system + prompt)
         start = time.monotonic()
         reply = self._call(
             [1, 3],

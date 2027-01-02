@@ -15,15 +15,44 @@ class NotReady(Exception):
     pass
 
 
-def search(question: str, ai: Any) -> list[Hit]:
-    """The TOP_K closest chunks, best first. The caller applies ai.min_similarity."""
-    client = store.open_client()
-    collection = store.get(client, store.LIVE)
+def _other_branches(collection: Any, vector: Any, hits: list[Hit]) -> list[Hit]:
+    """The same section for the other branches, so a rule that differs is never half seen."""
+    found = {hit.chunk.id: hit for hit in hits}
+    for hit in hits:
+        chunk = hit.chunk
+        if chunk.branch == "all":
+            continue
+        where = {
+            "$and": [
+                {"topic": chunk.topic},
+                {"section": chunk.section},
+                {"branch": {"$ne": chunk.branch}},
+            ]
+        }
+        for twin in store.nearest(collection, vector, len(config.BRANCHES), where):
+            found.setdefault(twin.chunk.id, twin)
+    return sorted(found.values(), key=lambda hit: hit.similarity, reverse=True)
+
+
+def _ready(ai: Any) -> Any:
+    collection = store.get(store.open_client(), store.LIVE)
     # Numbers from two models can't be compared, so such an index counts as not ready.
     if collection is None or collection.metadata["embed_model"] != ai.embed_model:
         raise NotReady
+    return collection
+
+
+def everything(ai: Any) -> list[Hit]:
+    """No search: every chunk, for the exam's paste-all run."""
+    return store.everything(_ready(ai))
+
+
+def search(question: str, ai: Any) -> list[Hit]:
+    """The TOP_K closest chunks, best first, plus the other branches' copies of any branch
+    section among them. The caller applies ai.min_similarity."""
+    collection = _ready(ai)
     vector = ai.embed([question], "question").value[0]
-    return store.nearest(collection, vector, config.TOP_K)
+    return _other_branches(collection, vector, store.nearest(collection, vector, config.TOP_K))
 
 
 def main() -> int:

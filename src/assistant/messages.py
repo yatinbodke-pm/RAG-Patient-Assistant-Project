@@ -2,7 +2,10 @@
 
 M_NOTICE = "Demo with made-up data. Please don't enter personal details."
 M_NOTFOUND = "I couldn't find this in our clinic documents. Please contact the front desk."
-M_ADVICE = "I can't give medical advice. Please speak to your doctor or the clinic."
+M_ADVICE = (
+    "I'm sorry, I can't advise on any medicine, tablet or syrup or tell you what your "
+    "results mean. Please speak to your doctor or the clinic."
+)
 M_EMERGENCY = "This may be an emergency. Call 112 or go to the nearest hospital now."
 M_ERROR = "Something went wrong. Please try again, or contact the front desk."
 M_EMPTY = "Please type a question."
@@ -13,9 +16,9 @@ M_CHATLIMIT = (
 M_WHICHTEST = "Which test is this about?"
 M_WHICHBRANCH = "Which branch are you visiting? We have: {branches}."
 M_PARTIAL = (
-    "I couldn't find this part in our clinic documents: {missing}. Please contact the front desk."
+    "The answer above covers only part of your question. I couldn't find anything in our clinic "
+    "documents about {missing}. Please contact the front desk for that."
 )
-M_MEDICINE = "Please ask your doctor about your own medicine."
 M_LOADING = "Looking in our clinic documents…"
 M_NOCHUNKS = "Nothing in the documents matched this question well enough."
 M_WHERE = "Where this answer comes from"

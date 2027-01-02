@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
+from uuid import uuid4
 
 
 @dataclass
@@ -90,3 +91,33 @@ class Chunk:
 class Hit:
     chunk: Chunk
     similarity: float  # 1 is the same meaning, 0 is unrelated
+
+
+@dataclass
+class Source:
+    document_id: str
+    title: str
+    chapter: str
+    section: str
+    page: int
+    text: str  # the chunk, in the clinic's own words
+
+
+@dataclass
+class Reply:
+    # answer, partial, not_found, ask_test, advice, emergency, error or invalid
+    outcome: str
+    text: str
+    notes: list[str] = field(default_factory=list)  # each shown in its own bubble
+    sources: list[Source] = field(default_factory=list)
+    trace: dict[str, Any] = field(
+        default_factory=dict
+    )  # what was checked, searched and found, and each call
+
+
+@dataclass
+class Chat:
+    chat_id: str = field(default_factory=lambda: uuid4().hex)
+    turns: list[tuple[str, list[Reply]]] = field(default_factory=list)
+    question_count: int = 0  # valid questions only
+    branch: str = ""  # used from step 10

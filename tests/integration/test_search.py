@@ -77,3 +77,16 @@ def test_ac3_2_1_no_key_says_how_to_add_it(prepared_index, monkeypatch, capsys):
     monkeypatch.setenv("q", "fasting")
     assert search.main() == 1
     assert capsys.readouterr().out.strip() == "No key found. Add GEMINI_API_KEY to .env"
+
+
+@pytest.mark.parametrize(
+    "question", ["MRI food and water Hilltop", "What precautions should I take for my MRI?"]
+)
+def test_ac3_2_1_a_branch_section_brings_the_other_branch_too(prepared_index, question):
+    hits = search.search(question, FakeAI())
+    found = {(h.chunk.section, h.chunk.branch) for h in hits if h.chunk.topic == "mri"}
+    assert found, "the question should find the MRI guides"
+    other = {"Lakeside": "Hilltop", "Hilltop": "Lakeside"}
+    assert all((section, other[branch]) in found for section, branch in found)
+    assert len({h.chunk.id for h in hits}) == len(hits)
+    assert [h.similarity for h in hits] == sorted((h.similarity for h in hits), reverse=True)

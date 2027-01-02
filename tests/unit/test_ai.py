@@ -187,3 +187,20 @@ def test_make_ai_gives_the_stand_in_or_names_the_missing_key(monkeypatch):
     monkeypatch.delenv("APP_FAKE_AI")
     with pytest.raises(AiUnavailable, match="No key found. Add GEMINI_API_KEY to .env"):
         make_ai()
+
+
+@pytest.mark.step_4
+def test_ac4_2_3_a_batch_waits_after_15_answers_and_the_chat_never_does():
+    good = NS(text='{"answer": "ok"}', usage_metadata=None)
+    for paced, expected in ((True, [60.0]), (False, [])):
+        waits, now = [], [0.0]
+
+        def wait(seconds, waits=waits, now=now):
+            waits.append(seconds)
+            now[0] += seconds
+
+        client = NS(models=NS(generate_content=lambda **kwargs: good))
+        ai = GoogleAI(client=client, sleep=wait, clock=lambda now=now: now[0], paced=paced)
+        for _ in range(16):
+            ai.generate("rules", "prompt", Reply)
+        assert waits == expected

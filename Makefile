@@ -1,6 +1,6 @@
 ENV := $(if $(wildcard .env),--env-file .env,)
 
-.PHONY: install dev models pdfs docs-check prepare search search-check lint typecheck test e2e check
+.PHONY: install dev models pdfs docs-check prepare search search-check starter chat-check lint typecheck test e2e check draft exam-screen exam exam-hidden
 
 install:
 	uv sync --locked
@@ -8,6 +8,23 @@ install:
 
 dev:
 	uv run $(ENV) streamlit run app/chat_app.py --server.port 8501
+
+draft:
+	uv run $(ENV) python -m exam.draft
+
+exam-screen:
+	uv run $(ENV) streamlit run app/exam_app.py --server.port 8502
+
+# name reaches the program exactly as typed, like q below.
+override name := $(value name)
+export name
+override mode := $(value mode)
+export mode
+exam:
+	@uv run $(ENV) python -m exam.runner
+
+exam-hidden:
+	@uv run $(ENV) python -m exam.runner hidden
 
 models:
 	uv run $(ENV) python scripts/check_models.py
@@ -26,6 +43,12 @@ override q := $(value q)
 export q
 search:
 	@uv run $(ENV) python -m assistant.search
+
+chat-check:
+	uv run $(ENV) python scripts/check_chat.py
+
+starter:
+	uv run $(ENV) python scripts/run_starter.py
 
 search-check:
 	uv run $(ENV) python scripts/check_search.py

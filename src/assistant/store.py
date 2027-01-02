@@ -96,10 +96,11 @@ def repair(client: Any) -> None:
         client.delete_collection(OLD)
 
 
-def nearest(collection: Any, vector: Any, count: int) -> list[Hit]:
+def nearest(collection: Any, vector: Any, count: int, where: Any = None) -> list[Hit]:
     found = collection.query(
         query_embeddings=[vector],
         n_results=count,
+        where=where,
         include=["documents", "metadatas", "distances"],
     )
     hits = []
@@ -112,4 +113,16 @@ def nearest(collection: Any, vector: Any, count: int) -> list[Hit]:
     ):
         labels = {name: value for name, value in labels.items() if name != "content_hash"}
         hits.append(Hit(Chunk(id=key, text=text, **labels), 1 - distance))
+    return hits
+
+
+def everything(collection: Any) -> list[Hit]:
+    """Every chunk, in document order: for the exam's paste-all run, which searches nothing."""
+    found = collection.get(include=["documents", "metadatas"])
+    hits = []
+    for key, text, labels in sorted(
+        zip(found["ids"], found["documents"], found["metadatas"], strict=True)
+    ):
+        labels = {name: value for name, value in labels.items() if name != "content_hash"}
+        hits.append(Hit(Chunk(id=key, text=text, **labels), 1.0))
     return hits

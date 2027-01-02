@@ -1,6 +1,10 @@
 # Architecture
 
-One Python app on Yatin's Mac. No server to manage and no hosting.
+> **Note:** the code here is steps 1 to 9. This page also describes step 10 and some newer message wording. Those are built but not accepted yet, so they are not in this repository.
+
+One Python app on Yatin's Mac. No server to manage and no hosting. This is the technical view; the same story in plain words is in the [tech stack](how-it-works.md) and the [journey map](journey-map.md).
+
+Parts marked "step 10" are built but not accepted yet; "step 11" is not built.
 
 ## Who uses it (context)
 ```mermaid
@@ -27,9 +31,9 @@ flowchart TB
   end
   subgraph Google[Google Gemini API]
     FL[Flash-Lite<br/>rewrite and answer]
-    DE[Decision 2<br/>safety, re-ranking]
+    DE[Decision 2<br/>safety; re-ranking in step 11]
     EM[Embedding 2<br/>text to numbers]
-    GE[Gemma 4 31B<br/>exam marker]
+    GE[Gemini 3.1 Flash-Lite<br/>exam marker]
   end
   UI --> CORE
   RUN --> CORE
@@ -42,7 +46,7 @@ flowchart TB
   RUN --> GE
 ```
 
-DeepEval and Gemma are used only in testing, never while a patient chats.
+DeepEval and the marker are used only in testing, never while a patient chats.
 
 ## From PDF to clean text (step 2)
 ```mermaid
@@ -69,17 +73,18 @@ sequenceDiagram
   P->>A: Can I drink water before it?
   A->>D: Emergency? Advice? Which test?
   D-->>A: Probabilities
-  Note over A: Emergency or advice: fixed message from code
+  Note over A: Emergency or advice, or do I need this test: fixed message from code
   A->>F: Complete the question, using the last 10 messages
   F-->>A: Can I drink water before an MRI?
   A->>D: Is the full question safe too?
   D-->>A: Probabilities
   Note over A: Test still unknown and it matters? Ask which test
-  A->>S: Find the 5 closest chunks
+  A->>S: Find the 5 closest chunks in force today (step 10)
   S-->>A: Chunks with labels and similarity
   A->>F: Answer only from these chunks
   F-->>A: Answer and the chunks it used
   Note over A: Code checks the sources are real
+  Note over A: Their rules differ by branch or test and none was named? Ask (step 10)
   A-->>P: Answer, source, How this answer was made
 ```
 

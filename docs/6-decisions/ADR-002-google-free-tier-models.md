@@ -1,5 +1,5 @@
 # ADR-002: Google free-tier models, one job each
-Status: Accepted by Yatin, 24 Dec 2026. Marker to be confirmed before step 8 (Gemma was busy in step 1).
+Status: Accepted by Yatin, 24 Dec 2026. Marker changed to the backup by Yatin, 31 Dec 2026.
 
 **Context:** no extra spend. The exam needs hundreds of calls, so the daily limit matters most. Limits read from Yatin's AI Studio page on 24 Dec 2026.
 
@@ -15,7 +15,7 @@ Status: Accepted by Yatin, 24 Dec 2026. Marker to be confirmed before step 8 (Ge
 | Answer, rewrite, draft questions | `gemini-3.5-flash-lite` |
 | Safety check, re-ranking | `gemini-decision-2` |
 | Embeddings | `gemini-embedding-2`, 768 dimensions |
-| Exam marker | `gemma-4-31b-it`, backup `gemini-3.1-flash-lite` |
+| Exam marker | `gemini-3.1-flash-lite` (was `gemma-4-31b-it`, see below) |
 
 **Why:** it fits the free limits, and the answering model does not mark itself.
 
@@ -30,3 +30,5 @@ Status: Accepted by Yatin, 24 Dec 2026. Marker to be confirmed before step 8 (Ge
 **Would change our mind:** the marker often disagrees with Yatin, or Google cuts the free limits.
 
 **Step 1 live check (28 Dec 2026):** answer, safety (0.6 s) and embeddings were OK. `gemma-4-31b-it` failed twice with "503, high demand", so its JSON reply is still untested. The backup `gemini-3.1-flash-lite` was OK. Marker stays Gemma; run `make models` again before step 8 and switch only if it still fails. If the backup is used and it also drafts questions, say so in the results.
+
+**Step 8 live check (31 Dec 2026):** Gemma passed the JSON test, but about half of its scoring calls returned "503, high demand" and three answers took over 4 minutes. The backup scored two answers in 4 seconds and marked a wrong answer 0.2. Yatin chose `gemini-3.1-flash-lite` (`config.EXAM_MARKER_MODEL`). Cost: answerer and marker are closer relatives, so Yatin's verdict matters more.

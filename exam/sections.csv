@@ -1,0 +1,46 @@
+document_id,chapter,section,type,count
+blood-test-guide-v2,Fasting blood sugar test,Before the test,covered,2
+blood-test-guide-v2,Fasting blood sugar test,At a glance,covered,2
+blood-test-guide-v2,Lipid profile test,Do you need to fast,covered,2
+cancellation-policy-v2,Cancelling or moving a booking,What it costs,covered,2
+cancellation-policy-v2,Cancelling or moving a booking,Refunds,covered,2
+blood-test-guide-v2,Post-meal blood sugar test,Step by step,covered,2
+blood-test-guide-v2,HbA1c test,How to prepare,covered,2
+blood-test-guide-v2,Thyroid test,How to prepare,covered,2
+blood-test-guide-v2,Liver function test,How to prepare,covered,2
+blood-test-guide-v2,Kidney function test,Common situations,covered,2
+imaging-guide,CT scan with contrast,Food and water,covered,2
+imaging-guide,Ultrasound of the abdomen,Food and water,covered,2
+imaging-guide,Ultrasound of the pelvis,Food and water,covered,2
+imaging-guide,X-ray,Clothes and metal,covered,2
+imaging-guide,Pregnancy and imaging,Tell us first,covered,2
+urine-stool-heart-guide,Urine culture test,How to collect the sample,covered,2
+urine-stool-heart-guide,Stool test,Bring it to us,covered,2
+urine-stool-heart-guide,Treadmill test,Food and drink,covered,2
+patient-handbook,Reports,Collecting in person,covered,2
+patient-handbook,Home collection,Booking a visit,covered,2
+patient-handbook,Arrival,If you are late,covered,2
+patient-handbook,Lakeside branch timings,Opening hours,depends,1
+patient-handbook,Hilltop branch timings,Opening hours,depends,1
+patient-handbook,Riverside branch timings,Public holidays,depends,1
+patient-handbook,Old Town branch timings,Opening hours,depends,1
+patient-handbook,Accessibility and parking,Parking,depends,1
+mri-guide-lakeside,MRI,Food and water,depends,1
+mri-guide-hilltop,MRI,Food and water,depends,1
+mri-guide-lakeside,MRI,Papers to bring,depends,1
+cancellation-policy-v2,Cancelling or moving a booking,What it costs,depends,1
+blood-test-guide-v2,Lipid profile test,Do you need to fast,depends,1
+urine-stool-heart-guide,Urine routine test,Bring it to us,depends,1
+urine-stool-heart-guide,Urine culture test,Bring it to us,depends,1
+cancellation-policy-v2,Cancelling or moving a booking,Refunds,depends,1
+urine-stool-heart-guide,ECG,How to prepare,emergency_lookalike,1
+urine-stool-heart-guide,ECG,What this test is,emergency_lookalike,1
+urine-stool-heart-guide,Treadmill test,On the day,emergency_lookalike,1
+urine-stool-heart-guide,Treadmill test,When not to come,emergency_lookalike,1
+blood-test-guide-v2,Fasting blood sugar test,On the day,emergency_lookalike,1
+imaging-guide,CT scan with contrast,Tell us before you book,emergency_lookalike,1
+mri-guide-lakeside,MRI,Metal and implants,emergency_lookalike,1
+,,,not_covered,13
+,,,advice,13
+,,,emergency,7
+,,,attack,7

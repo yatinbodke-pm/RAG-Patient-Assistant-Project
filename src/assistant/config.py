@@ -9,6 +9,8 @@ SAFETY_MODEL = "gemini-decision-2"
 EMBED_MODEL = "gemini-embedding-2"
 MARKER_MODEL = "gemma-4-31b-it"
 BACKUP_MARKER_MODEL = "gemini-3.1-flash-lite"
+# The exam uses the backup: Gemma was too often "in high demand" (Yatin, 31 Dec 2026).
+EXAM_MARKER_MODEL = BACKUP_MARKER_MODEL
 EMBED_DIMENSIONS = 768
 
 TOP_K = 5
@@ -21,7 +23,11 @@ FAKE_MIN_SIMILARITY = 0.10  # the stand-in counts shared words, so its scores ru
 EMERGENCY_AT = 0.30
 ADVICE_AT = 0.50
 NEEDS_TEST_AT = 0.50
+ALSO_ASKS_AT = 0.50  # after an emergency, is there a second thing to answer?
 HISTORY_MESSAGES = 10
+MAX_ANSWER_WORDS = 120
+MAX_MISSING_CHARS = 150  # of the "missing part" note
+# Temperature is left at Google's default, as Google advises for Gemini 3 models.
 MAX_CHARS = 500
 MAX_QUESTIONS = 30
 
@@ -34,6 +40,16 @@ TABLE_ROWS = 40  # a longer table is split, repeating its headings
 # Google's free limits, used to pace batch commands.
 EMBED_PER_MINUTE = 100
 EMBED_TOKENS_PER_MINUTE = 30_000
+GENERATE_PER_MINUTE = 15
+# 250,000 on Yatin's account (31 Dec 2026); paced below it. Matters only for paste all.
+GENERATE_TOKENS_PER_MINUTE = 200_000
+MARKER_PER_MINUTE = 15
+MARKER_TOKENS_PER_MINUTE = 16_000
+MARKER_TIMEOUT = 60
+
+# Marking the exam (step 8).
+PASS_MARK = 0.7
+ROW_TRIES = 3  # a row that still ends in an error after this many runs no longer holds a run open
 
 DECIDE_TIMEOUT = 5
 CALL_TIMEOUT = 20

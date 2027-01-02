@@ -15,7 +15,7 @@ Status: Accepted by Yatin, 28 Dec 2026. The reader was proven on our 10 PDFs in 
 
 **Decision:** pdfplumber 0.11.11 and one register. `make docs-check` compares the register with each PDF's printed cover and chapter headings. The PDFs are printed from our own web pages by Playwright's browser, which is already installed.
 
-**Why:** every reading rule can be explained simply, no cost, and a label mistake is caught before search.
+**Why:** every reading rule can be explained in plain words, no cost, and a label mistake is caught before search.
 
 **Consequences**
 - We own the reading rules. They fit one house style, and do not handle scans, tables without lines, merged cells, or pages with two or more columns.
